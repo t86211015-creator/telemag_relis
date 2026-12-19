@@ -4,14 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0a0a0a" />
+<link rel="manifest" href="./manifest.webmanifest" />
 <title>Telemag — Monochrome Glass</title>
 <style>
   :root {
     --bg: #080808;
     --glass: rgba(255, 255, 255, 0.07);
-    --glass-strong: rgba(20, 20, 20, 0.76);
+    --glass-strong: rgba(20, 20, 20, 0.82);
     --border: rgba(255, 255, 255, 0.16);
-    --border-bright: rgba(255, 255, 255, 0.32);
+    --border-bright: rgba(255, 255, 255, 0.34);
     --text: #f5f5f5;
     --muted: rgba(255, 255, 255, 0.56);
     --accent: #ffffff;
@@ -23,8 +24,8 @@
 
   body.light {
     --bg: #ececec;
-    --glass: rgba(255, 255, 255, 0.62);
-    --glass-strong: rgba(245, 245, 245, 0.82);
+    --glass: rgba(255, 255, 255, 0.65);
+    --glass-strong: rgba(245, 245, 245, 0.88);
     --border: rgba(0, 0, 0, 0.12);
     --border-bright: rgba(0, 0, 0, 0.28);
     --text: #111111;
@@ -33,417 +34,101 @@
     --accent-ink: #ffffff;
   }
 
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
   html, body {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg); color: var(--text);
   }
 
-  /* 4 варианта неоднотонных Ч/Б обоев */
-  .wallpaper {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    transform: translate3d(0, 0, 0);
-  }
-  .wp-1 {
-    background:
-      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 40%),
-      radial-gradient(circle at 80% 75%, rgba(255,255,255,0.09), transparent 45%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 18px),
-      var(--bg);
-  }
-  .wp-2 {
-    background:
-      radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px) 0 0 / 22px 22px,
-      radial-gradient(circle at 75% 15%, rgba(255,255,255,0.1), transparent 50%),
-      var(--bg);
-  }
-  .wp-3 {
-    background:
-      linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 35%, rgba(255,255,255,0.06) 70%, transparent 100%),
-      repeating-linear-gradient(-30deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px),
-      var(--bg);
-  }
-  .wp-4 {
-    background:
-      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 28px 28px,
-      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 28px 28px,
-      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09), transparent 60%),
-      var(--bg);
-  }
+  .wallpaper { position: fixed; inset: 0; z-index: 0; pointer-events: none; transform: translate3d(0,0,0); }
+  .wp-1 { background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 40%), radial-gradient(circle at 80% 75%, rgba(255,255,255,0.09), transparent 45%), repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 18px), var(--bg); }
+  .wp-2 { background: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px) 0 0 / 22px 22px, radial-gradient(circle at 75% 15%, rgba(255,255,255,0.1), transparent 50%), var(--bg); }
+  .wp-3 { background: linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 35%, rgba(255,255,255,0.06) 70%, transparent 100%), repeating-linear-gradient(-30deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px), var(--bg); }
+  .wp-4 { background: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(circle at 50% 50%, rgba(255,255,255,0.09), transparent 60%), var(--bg); }
 
-  .glass {
-    background: var(--glass);
-    backdrop-filter: var(--blur);
-    -webkit-backdrop-filter: var(--blur);
-    border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.22);
-  }
+  .glass { background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.22); }
+  .spring { transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.16s ease; will-change: transform; }
+  .spring:active { transform: scale(1.05) translate3d(0,0,0); }
 
-  .spring {
-    transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.16s ease;
-    will-change: transform;
-    backface-visibility: hidden;
-  }
-  .spring:active {
-    transform: scale(1.06) translate3d(0, 0, 0);
-  }
-
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-7px); }
-    40%, 80% { transform: translateX(7px); }
-  }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-7px)} 40%,80%{transform:translateX(7px)} }
   .shake { animation: shake 0.35s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translate3d(0,10px,0)} to{opacity:1;transform:translate3d(0,0,0)} }
+  .fade-up { animation: fadeUp 0.22s ease; }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translate3d(0, 10px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  .fade-up { animation: fadeUp 0.24s cubic-bezier(0.2, 0.9, 0.3, 1); }
-
-  /* SMS баннер и тосты */
-  #smsBanner {
-    position: fixed;
-    top: -120px;
-    left: 12px;
-    right: 12px;
-    max-width: 420px;
-    margin: 0 auto;
-    z-index: 2000;
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: var(--glass-strong);
-    backdrop-filter: var(--blur);
-    border: 1px solid var(--border-bright);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.35s cubic-bezier(0.2, 1.1, 0.3, 1);
-    cursor: pointer;
-  }
+  #smsBanner { position: fixed; top: -120px; left: 12px; right: 12px; max-width: 420px; margin: 0 auto; z-index: 2500; padding: 14px 16px; border-radius: 18px; background: var(--glass-strong); backdrop-filter: var(--blur); border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: transform 0.35s ease; cursor: pointer; }
   #smsBanner.show { transform: translate3d(0, 134px, 0); }
 
-  #toast {
-    position: fixed;
-    bottom: 94px;
-    left: 50%;
-    transform: translate3d(-50%, 16px, 0);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 1900;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 13px;
-    font-weight: 600;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
+  #toast { position: fixed; bottom: 94px; left: 50%; transform: translate3d(-50%, 16px, 0); opacity: 0; pointer-events: none; z-index: 2400; padding: 10px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; transition: all 0.2s ease; }
   #toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
-  #fpsCounter {
-    position: fixed;
-    top: 10px;
-    right: 10px;
-    z-index: 1800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    display: none;
-  }
+  #fpsCounter { position: fixed; top: 10px; right: 10px; z-index: 2200; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: none; }
 
-  /* Авторизация */
-  #authScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow-y: auto;
-  }
-  .auth-card {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 26px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .auth-title {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    text-align: center;
-  }
-  .auth-sub {
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .auth-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .tab-btn {
-    padding: 10px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+  /* Auth */
+  #authScreen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+  .auth-card { width: 100%; max-width: 400px; border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 13px; }
+  .auth-title { font-size: 24px; font-weight: 800; text-align: center; }
+  .auth-sub { text-align: center; font-size: 13px; color: var(--muted); }
+  .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tab-btn { padding: 10px; border-radius: 14px; border: 1px solid var(--border); background: transparent; color: var(--text); font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .field { display: flex; flex-direction: column; gap: 5px; }
   .field label { font-size: 12px; color: var(--muted); }
-  .input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.06);
-    color: var(--text);
-    font-size: 15px;
-    outline: none;
-  }
-  .input:focus { border-color: var(--border-bright); }
-  .btn-primary {
-    width: 100%;
-    padding: 13px;
-    border-radius: 16px;
-    border: none;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-ghost {
-    width: 100%;
-    padding: 11px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .error-text {
-    color: var(--danger);
-    font-size: 12px;
-    min-height: 16px;
-    text-align: center;
-  }
+  .input { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); font-size: 14px; outline: none; }
+  .btn-primary { width: 100%; padding: 12px; border-radius: 16px; border: none; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .btn-ghost { width: 100%; padding: 10px; border-radius: 14px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .error-text { color: var(--danger); font-size: 12px; min-height: 16px; text-align: center; }
 
-  /* Основной интерфейс */
-  #appShell {
-    position: relative;
-    z-index: 1;
-    display: none;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-  }
+  /* App Shell */
+  #appShell { position: relative; z-index: 1; display: none; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
   #appShell.ready { display: flex; }
+  .sidebar { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 12px 12px 86px; gap: 10px; overflow-y: auto; }
+  .chat-pane { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; }
+  #appShell.is-chat-open .sidebar, #appShell.is-chat-open .bottom-nav { display: none; }
+  #appShell.is-chat-open .chat-pane { display: flex; }
 
-  .sidebar {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 12px 12px 86px;
-    gap: 10px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .chat-pane {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: none;
-    flex-direction: column;
-    background: transparent;
-  }
-  #appShell.is-chat-open .sidebar,
-  #appShell.is-chat-open .bottom-nav {
-    display: none;
-  }
-  #appShell.is-chat-open .chat-pane {
-    display: flex;
-  }
-
-  .card {
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-  }
-
-  .avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 16px;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-  .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
+  .card { border-radius: var(--radius); padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .avatar { width: 46px; height: 46px; border-radius: 16px; background: rgba(255,255,255,0.14); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .card-body { flex: 1; min-width: 0; }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .card-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card-time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
-  .card-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+  .card-time { font-size: 11px; color: var(--muted); }
+  .card-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .badge { background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
 
-  .badge {
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-  }
+  .bottom-nav { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .nav-btn { border-radius: 18px; padding: 10px 4px; border: 1px solid var(--border); background: var(--glass-strong); backdrop-filter: var(--blur); color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .nav-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-  .bottom-nav {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    z-index: 20;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .nav-btn {
-    border-radius: 18px;
-    padding: 10px 4px;
-    border: 1px solid var(--border);
-    background: var(--glass-strong);
-    backdrop-filter: var(--blur);
-    -webkit-backdrop-filter: var(--blur);
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .nav-btn.active {
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
+  .chat-header { padding: 10px 12px; margin: 10px 10px 0; border-radius: 20px; display: flex; align-items: center; gap: 10px; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 14px; border: 1px solid var(--border); background: var(--glass); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  .messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 82%; padding: 10px 13px; border-radius: 18px; font-size: 14px; line-height: 1.35; word-break: break-word; }
+  .msg.in { align-self: flex-start; background: var(--glass-strong); border: 1px solid var(--border); }
+  .msg.out { align-self: flex-end; background: var(--accent); color: var(--accent-ink); }
+  .msg-time { font-size: 10px; opacity: 0.6; text-align: right; margin-top: 4px; }
+  .msg-img { width: 100%; max-width: 240px; border-radius: 14px; display: block; }
+  .msg-circle { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-bright); display: block; }
+  .gift-box { display: flex; align-items: center; gap: 10px; padding: 4px 2px; }
+  .gift-icon { font-size: 30px; }
 
-  .chat-header {
-    padding: 10px 12px;
-    margin: 10px 10px 0;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .icon-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .msg {
-    max-width: 82%;
-    padding: 10px 13px;
-    border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.38;
-    word-break: break-word;
-  }
-  .msg.in {
-    align-self: flex-start;
-    background: var(--glass-strong);
-    border: 1px solid var(--border);
-  }
-  .msg.out {
-    align-self: flex-end;
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-  .msg-time {
-    font-size: 10px;
-    opacity: 0.6;
-    text-align: right;
-    margin-top: 4px;
-  }
-  .composer {
-    padding: 8px 10px 12px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
+  .composer-wrap { padding: 6px 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .media-bar { display: flex; gap: 6px; }
+  .composer { display: flex; gap: 6px; align-items: center; }
+
+  /* Modals / Call Overlay */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 2300; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { width: 100%; max-width: 380px; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gift-item { padding: 12px 6px; border-radius: 16px; border: 1px solid var(--border); background: var(--glass); color: var(--text); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-size: 12px; }
+  .call-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .call-videos video { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; background: #111; border: 1px solid var(--border); }
 
   @media (min-width: 768px) {
-    .sidebar { width: 340px; flex-shrink: 0; border-right: 1px solid var(--border); }
-    .bottom-nav { width: 320px; right: auto; }
+    .sidebar { width: 350px; flex-shrink: 0; border-right: 1px solid var(--border); }
+    .bottom-nav { width: 330px; right: auto; }
     .chat-pane { position: relative; flex: 1; display: flex; }
     #appShell.is-chat-open .sidebar { display: flex; }
     #appShell.is-chat-open .bottom-nav { display: grid; }
@@ -456,45 +141,45 @@
   <div id="fpsCounter" class="glass">0 FPS</div>
   <div id="toast"></div>
 
-  <!-- SMS баннер -->
   <div id="smsBanner">
     <div>
       <div style="font-size:12px;color:var(--muted);">SMS • Telemag</div>
-      <div style="font-size:14px;font-weight:700;">Код подтверждения: <span id="smsBannerCode">000000</span></div>
+      <div style="font-size:14px;font-weight:700;">Код: <span id="smsBannerCode">000000</span></div>
     </div>
     <div style="font-size:11px;font-weight:700;padding:5px 10px;border-radius:10px;background:var(--accent);color:var(--accent-ink);">Вставить</div>
   </div>
 
-  <!-- Вход / Регистрация -->
+  <!-- Auth -->
   <div id="authScreen">
     <div class="auth-card glass fade-up">
       <div class="auth-title">Telemag</div>
-      <div class="auth-sub">Монохромное стекло • 120 FPS</div>
-
+      <div class="auth-sub">@username • подарки • голос • кружочки • звонки</div>
       <div class="auth-tabs" id="authTabs">
         <button class="tab-btn spring active" id="tabLoginBtn" type="button">Вход</button>
         <button class="tab-btn spring" id="tabRegBtn" type="button">Регистрация</button>
       </div>
-
-      <form id="authForm" style="display:flex;flex-direction:column;gap:12px;">
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px;">
         <div class="field" id="nameField" style="display:none;">
           <label>Имя</label>
           <input class="input" id="authName" placeholder="Алексей" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label>Юзернейм (латиница, цифры, _)</label>
+          <input class="input" id="authUsername" placeholder="@alex_glass" />
         </div>
         <div class="field">
           <label>Номер телефона</label>
           <input class="input" id="authPhone" inputmode="tel" placeholder="+7 999 000 00 00" />
         </div>
         <div class="field">
-          <label>Пароль (только английские буквы и цифры)</label>
-          <input class="input" id="authPass" type="password" placeholder="Abc12345" autocomplete="current-password" />
+          <label>Пароль (латиница и цифры, от 4 символов)</label>
+          <input class="input" id="authPass" type="password" placeholder="Abc12345" />
         </div>
         <div class="error-text" id="authError"></div>
         <button class="btn-primary spring" type="submit">Получить код</button>
       </form>
-
-      <form id="codeForm" style="display:none;flex-direction:column;gap:12px;">
-        <div class="auth-sub" id="codeWaitText">Дождитесь кода подтверждения из SMS</div>
+      <form id="codeForm" style="display:none;flex-direction:column;gap:10px;">
+        <div class="auth-sub" id="codeWaitText">Дождитесь кода</div>
         <input class="input" id="codeInput" inputmode="numeric" maxlength="6" placeholder="000000" style="text-align:center;font-size:22px;letter-spacing:6px;font-weight:800;" />
         <div class="error-text" id="codeError"></div>
         <button class="btn-primary spring" type="submit">Подтвердить</button>
@@ -503,12 +188,16 @@
     </div>
   </div>
 
-  <!-- Основной интерфейс -->
+  <!-- App -->
   <div id="appShell">
     <aside class="sidebar">
       <div class="glass" style="border-radius:20px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
         <div style="font-size:18px;font-weight:800;" id="sectionTitle">Чаты</div>
-        <div style="font-size:11px;color:var(--muted);" id="onlineStatus">Локально</div>
+        <div style="font-size:11px;color:var(--muted);" id="onlineStatus">Подключение...</div>
+      </div>
+      <div id="searchBarWrap" style="display:none;gap:6px;">
+        <input class="input glass" id="usernameSearchInput" placeholder="Найти по @username и открыть чат..." />
+        <button class="icon-btn spring" id="usernameSearchBtn" type="button">🔍</button>
       </div>
       <div id="listContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
     </aside>
@@ -516,39 +205,90 @@
     <main class="chat-pane">
       <div class="chat-header glass">
         <button class="icon-btn spring" id="backBtn" type="button">←</button>
-        <div class="avatar spring" id="chatHeaderAvatar" title="Нажми, чтобы сменить фото">Т</div>
+        <div class="avatar spring" id="chatHeaderAvatar">Т</div>
         <div style="flex:1;min-width:0;">
           <div id="chatHeaderName" style="font-weight:700;font-size:15px;">Выберите чат</div>
-          <div id="chatHeaderStatus" style="font-size:11px;color:var(--muted);">в сети</div>
+          <div id="chatHeaderStatus" style="font-size:11px;color:var(--muted);">онлайн</div>
         </div>
-        <button class="icon-btn spring" id="callBtn" type="button">📞</button>
+        <button class="icon-btn spring" id="audioCallBtn" type="button" title="Аудиозвонок">📞</button>
+        <button class="icon-btn spring" id="videoCallBtn" type="button" title="Видеозвонок">📹</button>
       </div>
       <div class="messages" id="messagesBox"></div>
-      <form class="composer" id="msgForm">
-        <input class="input glass" id="msgInput" placeholder="Сообщение..." autocomplete="off" style="flex:1;" />
-        <button class="icon-btn spring" type="submit" style="background:var(--accent);color:var(--accent-ink);border:none;">➤</button>
-      </form>
+      <div class="composer-wrap">
+        <div class="media-bar">
+          <button class="icon-btn spring" id="photoBtn" type="button" title="Фото">🖼</button>
+          <button class="icon-btn spring" id="voiceBtn" type="button" title="Голосовое">🎤</button>
+          <button class="icon-btn spring" id="circleBtn" type="button" title="Кружочек">⭕</button>
+          <button class="icon-btn spring" id="giftBtn" type="button" title="Подарок">🎁</button>
+        </div>
+        <form class="composer" id="msgForm">
+          <input class="input glass" id="msgInput" placeholder="Сообщение..." autocomplete="off" style="flex:1;" />
+          <button class="icon-btn spring" type="submit" style="background:var(--accent);color:var(--accent-ink);border:none;">➤</button>
+        </form>
+      </div>
     </main>
 
     <nav class="bottom-nav">
       <button class="nav-btn spring active" data-tab="chats" type="button"><span>💬</span><span>Чаты</span></button>
       <button class="nav-btn spring" data-tab="calls" type="button"><span>📞</span><span>Звонки</span></button>
-      <button class="nav-btn spring" data-tab="contacts" type="button"><span>👤</span><span>Контакты</span></button>
+      <button class="nav-btn spring" data-tab="contacts" type="button"><span>@</span><span>Поиск</span></button>
       <button class="nav-btn spring" data-tab="settings" type="button"><span>⚙️</span><span>Настройки</span></button>
     </nav>
   </div>
 
+  <!-- Gift Modal -->
+  <div class="modal-backdrop" id="giftModal">
+    <div class="modal-card glass fade-up">
+      <div style="font-weight:800;font-size:17px;">Отправить подарок</div>
+      <div class="gift-grid" id="giftGrid"></div>
+      <button class="btn-ghost spring" id="closeGiftModal" type="button">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Circle Camera Modal -->
+  <div class="modal-backdrop" id="circleModal">
+    <div class="modal-card glass fade-up" style="align-items:center;">
+      <div style="font-weight:800;font-size:17px;">Видеокружок</div>
+      <video id="circlePreview" autoplay muted playsinline style="width:220px;height:220px;border-radius:50%;object-fit:cover;border:2px solid var(--border-bright);background:#111;"></video>
+      <div style="display:flex;gap:8px;width:100%;">
+        <button class="btn-primary spring" id="circleRecBtn" type="button">Начать запись</button>
+        <button class="btn-ghost spring" id="circleCancelBtn" type="button">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call Modal -->
+  <div class="modal-backdrop" id="callModal">
+    <div class="modal-card glass fade-up">
+      <div style="font-weight:800;font-size:17px;" id="callTitle">Звонок</div>
+      <div style="font-size:12px;color:var(--muted);" id="callState">Соединение...</div>
+      <div class="call-videos">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary spring" id="acceptCallBtn" type="button" style="display:none;">Ответить</button>
+        <button class="btn-ghost spring" id="hangupCallBtn" type="button" style="border-color:var(--danger);color:var(--danger);">Завершить</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="photoFile" accept="image/*" hidden />
   <input type="file" id="avatarFile" accept="image/*" hidden />
 
-  <!-- Ably Realtime CDN -->
   <script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
-
 <script>
-  // ====== КЛЮЧ ABLY ДЛЯ ОНЛАЙНА ======
   const ABLY_KEY = 'v26J4Q.xeBU6g:a2xC6eo8YV7Fankv65-txrcsSLALtTUPzaJWLQvE0qs';
-  // ====================================
+  const STORAGE_KEY = 'telemag_v2_state';
+  const GIFTS = [
+    { id: 'crown', icon: '👑', name: 'Корона' },
+    { id: 'diamond', icon: '💎', name: 'Алмаз' },
+    { id: 'rocket', icon: '🚀', name: 'Ракета' },
+    { id: 'cassette', icon: '📼', name: 'Кассета' },
+    { id: 'rose', icon: '🥀', name: 'Стекло' },
+    { id: 'star', icon: '✦', name: 'Искра' }
+  ];
 
-  const STORAGE_KEY = 'telemag_ably_v1';
   const defaultState = {
     user: null,
     tab: 'chats',
@@ -556,33 +296,11 @@
     theme: 'dark',
     wallpaper: 'wp-1',
     showFps: false,
+    directory: [],
     chats: [
-      {
-        id: 'fav',
-        name: 'Избранное',
-        initials: 'ИЗ',
-        avatar: null,
-        unread: 0,
-        status: 'личные заметки',
-        messages: [
-          { id: 1, text: 'Добро пожаловать в Telemag.', out: true, time: '12:00', senderPhone: '' }
-        ]
-      },
-      {
-        id: 'general',
-        name: 'Общий онлайн-чат',
-        initials: 'ОЧ',
-        avatar: null,
-        unread: 1,
-        status: 'реалтайм комната',
-        messages: [
-          { id: 2, text: 'Ключ Ably подключён — напиши с другого устройства.', out: false, time: '13:12', senderPhone: '' }
-        ]
-      }
+      { id: 'general', name: 'Общий онлайн-чат', username: '@general', initials: 'ОЧ', avatar: null, unread: 0, status: 'общий канал', messages: [] }
     ],
-    calls: [
-      { id: 'c1', name: 'Общий онлайн-чат', info: 'Входящий • 12:40', initials: 'ОЧ' }
-    ]
+    calls: []
   };
 
   function loadState() {
@@ -590,68 +308,32 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
       return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-    } catch {
-      return structuredClone(defaultState);
-    }
+    } catch { return structuredClone(defaultState); }
   }
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      showToast('Память переполнена, удалите лишние фото');
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch { showToast('Мало памяти для медиа в localStorage'); }
   }
 
   let state = loadState();
-  let authMode = 'login';
-  let pendingCode = '';
-  let pendingUser = null;
-  let avatarTarget = 'profile';
-  let ablyClient = null;
-  let activeChannel = null;
-
+  let authMode = 'login', pendingCode = '', pendingUser = null;
+  let ablyClient = null, activeChannel = null, directoryChannel = null, signalChannel = null;
+  let mediaRecorder = null, audioChunks = [], circleRecorder = null, circleChunks = [], circleStream = null;
+  let pc = null, localStream = null, pendingOffer = null, currentCallVideo = false;
   const $ = (id) => document.getElementById(id);
 
-  function initAbly() {
-    if (!ABLY_KEY || !window.Ably) return;
-    try {
-      ablyClient = new Ably.Realtime({
-        key: ABLY_KEY,
-        clientId: state.user?.phone || ('user_' + Date.now())
-      });
-      ablyClient.connection.on('connected', () => {
-        $('onlineStatus').textContent = 'Онлайн';
-      });
-    } catch (err) {
-      console.warn('Ably init error:', err);
-    }
+  function normUsername(u) {
+    const clean = (u || '').trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9_]/g, '').slice(0, 24);
+    return clean ? '@' + clean : '';
   }
 
-  function bindRealtimeChat(chat) {
-    if (!ablyClient) return;
-    if (activeChannel) {
-      activeChannel.unsubscribe();
-      activeChannel = null;
-    }
-    activeChannel = ablyClient.channels.get('telemag-chat-' + chat.id);
-    activeChannel.subscribe('msg', (event) => {
-      const msg = event.data;
-      if (!msg || chat.messages.some((m) => m.id === msg.id)) return;
-      msg.out = msg.senderPhone && msg.senderPhone === state.user?.phone;
-      chat.messages.push(msg);
-      if (state.activeChatId !== chat.id) chat.unread = (chat.unread || 0) + 1;
-      saveState();
-      if (state.activeChatId === chat.id) renderMessages(chat);
-      renderList();
-    });
+  function directChatId(u1, u2) {
+    return 'dm_' + [u1.replace(/^@/, ''), u2.replace(/^@/, '')].sort().join('__');
   }
 
   function showToast(text) {
-    const t = $('toast');
-    t.textContent = text;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    const t = $('toast'); t.textContent = text; t.classList.add('show');
+    clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2300);
   }
 
   function applyAppearance() {
@@ -660,316 +342,405 @@
     $('fpsCounter').style.display = state.showFps ? 'block' : 'none';
   }
 
-  $('authPhone').addEventListener('input', (e) => {
-    const digits = e.target.value.replace(/\D/g, '').slice(0, 15);
-    e.target.value = digits ? '+' + digits : '';
-  });
+  // Ably + Directory + WebRTC Signaling
+  function initAbly() {
+    if (!ABLY_KEY || !window.Ably || ablyClient) return;
+    const clientId = state.user?.username || ('user_' + Date.now());
+    ablyClient = new Ably.Realtime({ key: ABLY_KEY, clientId });
+    ablyClient.connection.on('connected', () => {
+      $('onlineStatus').textContent = 'Онлайн';
+      announceUser();
+      subscribeSignaling();
+    });
 
-  function setAuthMode(mode) {
-    authMode = mode;
-    $('tabLoginBtn').classList.toggle('active', mode === 'login');
-    $('tabRegBtn').classList.toggle('active', mode === 'register');
-    $('nameField').style.display = mode === 'register' ? 'flex' : 'none';
-    $('authError').textContent = '';
+    directoryChannel = ablyClient.channels.get('telemag-users');
+    directoryChannel.subscribe('presence_announce', (ev) => {
+      const profile = ev.data;
+      if (!profile?.username) return;
+      const idx = state.directory.findIndex((p) => p.username === profile.username);
+      if (idx >= 0) state.directory[idx] = profile;
+      else state.directory.push(profile);
+      saveState();
+      if (state.tab === 'contacts') renderList();
+    });
+  }
+
+  function announceUser() {
+    if (!directoryChannel || !state.user?.username) return;
+    directoryChannel.publish('presence_announce', {
+      name: state.user.name,
+      username: state.user.username,
+      avatar: state.user.avatar || null,
+      updatedAt: Date.now()
+    });
+  }
+
+  function bindRealtimeChat(chat) {
+    if (!ablyClient) return;
+    if (activeChannel) activeChannel.unsubscribe();
+    const channelName = chat.id === 'general' ? 'telemag-chat-general' : 'telemag-chat-' + chat.id;
+    activeChannel = ablyClient.channels.get(channelName);
+    activeChannel.subscribe('msg', (event) => {
+      const msg = event.data;
+      if (!msg || chat.messages.some((m) => m.id === msg.id)) return;
+      msg.out = msg.senderUsername && msg.senderUsername === state.user?.username;
+      chat.messages.push(msg);
+      if (state.activeChatId !== chat.id) chat.unread = (chat.unread || 0) + 1;
+      saveState();
+      if (state.activeChatId === chat.id) renderMessages(chat);
+      renderList();
+    });
+  }
+
+  function subscribeSignaling() {
+    if (!ablyClient || !state.user?.username) return;
+    if (signalChannel) signalChannel.unsubscribe();
+    signalChannel = ablyClient.channels.get('telemag-signal-' + state.user.username.replace(/^@/, ''));
+    signalChannel.subscribe('signal', async (ev) => {
+      const data = ev.data;
+      if (!data) return;
+      if (data.type === 'offer') {
+        pendingOffer = data;
+        currentCallVideo = !!data.video;
+        $('callTitle').textContent = (data.video ? 'Видеозвонок от ' : 'Звонок от ') + data.from;
+        $('callState').textContent = 'Входящий вызов...';
+        $('acceptCallBtn').style.display = 'block';
+        $('callModal').classList.add('open');
+      } else if (data.type === 'answer' && pc) {
+        await pc.setRemoteDescription(new RTCSessionDescription(data.sdp));
+        $('callState').textContent = 'На связи';
+      } else if (data.type === 'candidate' && pc && data.candidate) {
+        try { await pc.addIceCandidate(new RTCIceCandidate(data.candidate)); } catch {}
+      } else if (data.type === 'hangup') {
+        endCall(false);
+      }
+    });
+  }
+
+  async function startCall(video) {
+    const chat = state.chats.find((c) => c.id === state.activeChatId);
+    if (!chat || !chat.username || chat.username === '@general') return showToast('Выберите чат пользователя с @username');
+    if (!ablyClient) return showToast('Нет соединения с Ably');
+    currentCallVideo = video;
+    $('callTitle').textContent = (video ? 'Видеозвонок ' : 'Звонок ') + chat.username;
+    $('callState').textContent = 'Запрашиваем доступ...';
+    $('acceptCallBtn').style.display = 'none';
+    $('callModal').classList.add('open');
+
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video });
+    $('localVideo').srcObject = localStream;
+    pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
+    pc.ontrack = (e) => { $('remoteVideo').srcObject = e.streams[0]; $('callState').textContent = 'На связи'; };
+
+    const targetCh = ablyClient.channels.get('telemag-signal-' + chat.username.replace(/^@/, ''));
+    pc.onicecandidate = (e) => {
+      if (e.candidate) targetCh.publish('signal', { type: 'candidate', candidate: e.candidate });
+    };
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    targetCh.publish('signal', { type: 'offer', sdp: offer, video, from: state.user.username });
+    state.calls.unshift({ id: Date.now(), name: chat.username, info: (video ? 'Видео' : 'Аудио') + ' • исходящий' });
+    saveState();
+  }
+
+  $('acceptCallBtn').onclick = async () => {
+    if (!pendingOffer || !ablyClient) return;
+    $('acceptCallBtn').style.display = 'none';
+    $('callState').textContent = 'Соединение...';
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: currentCallVideo });
+    $('localVideo').srcObject = localStream;
+    pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    localStream.getTracks().forEach((tr) => pc.addTrack(tr, localStream));
+    pc.ontrack = (e) => { $('remoteVideo').srcObject = e.streams[0]; $('callState').textContent = 'На связи'; };
+
+    const callerCh = ablyClient.channels.get('telemag-signal-' + pendingOffer.from.replace(/^@/, ''));
+    pc.onicecandidate = (e) => {
+      if (e.candidate) callerCh.publish('signal', { type: 'candidate', candidate: e.candidate });
+    };
+    await pc.setRemoteDescription(new RTCSessionDescription(pendingOffer.sdp));
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    callerCh.publish('signal', { type: 'answer', sdp: answer });
+  };
+
+  function endCall(notifyPeer = true) {
+    if (notifyPeer && ablyClient && pendingOffer?.from) {
+      ablyClient.channels.get('telemag-signal-' + pendingOffer.from.replace(/^@/, '')).publish('signal', { type: 'hangup' });
+    }
+    const chat = state.chats.find((c) => c.id === state.activeChatId);
+    if (notifyPeer && ablyClient && chat?.username && chat.username !== '@general') {
+      ablyClient.channels.get('telemag-signal-' + chat.username.replace(/^@/, '')).publish('signal', { type: 'hangup' });
+    }
+    if (pc) { pc.close(); pc = null; }
+    if (localStream) { localStream.getTracks().forEach((t) => t.stop()); localStream = null; }
+    $('localVideo').srcObject = null; $('remoteVideo').srcObject = null;
+    pendingOffer = null;
+    $('callModal').classList.remove('open');
+  }
+  $('hangupCallBtn').onclick = () => endCall(true);
+  $('audioCallBtn').onclick = () => startCall(false);
+  $('videoCallBtn').onclick = () => startCall(true);
+
+  // Auth
+  $('authPhone').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 15);
+    e.target.value = d ? '+' + d : '';
+  });
+  function setAuthMode(m) {
+    authMode = m;
+    $('tabLoginBtn').classList.toggle('active', m === 'login');
+    $('tabRegBtn').classList.toggle('active', m === 'register');
+    $('nameField').style.display = m === 'register' ? 'flex' : 'none';
   }
   $('tabLoginBtn').onclick = () => setAuthMode('login');
   $('tabRegBtn').onclick = () => setAuthMode('register');
 
-  function notifySmsCode(code) {
-    $('smsBannerCode').textContent = code;
-    $('smsBanner').classList.add('show');
-    setTimeout(() => $('smsBanner').classList.remove('show'), 7000);
-    if ('Notification' in window) {
-      if (Notification.permission === 'granted') {
-        new Notification('Telemag SMS', { body: 'Ваш код подтверждения: ' + code });
-      } else if (Notification.permission !== 'denied') {
-        Notification.requestPermission().then((perm) => {
-          if (perm === 'granted') new Notification('Telemag SMS', { body: 'Ваш код подтверждения: ' + code });
-        });
-      }
-    }
-  }
-  $('smsBanner').onclick = () => {
-    $('codeInput').value = pendingCode;
-    $('smsBanner').classList.remove('show');
-  };
-
   $('authForm').onsubmit = (e) => {
     e.preventDefault();
     const name = $('authName').value.trim();
+    const username = normUsername($('authUsername').value);
     const phone = $('authPhone').value.trim();
-    const digits = phone.replace(/\D/g, '');
     const pass = $('authPass').value;
     const err = $('authError');
-
-    if (authMode === 'register' && name.length < 2) {
-      err.textContent = 'Введите имя (минимум 2 символа)';
-      $('authForm').classList.add('shake');
-      setTimeout(() => $('authForm').classList.remove('shake'), 360);
-      return;
-    }
-    if (digits.length < 7) {
-      err.textContent = 'Введите корректный номер телефона';
-      $('authForm').classList.add('shake');
-      setTimeout(() => $('authForm').classList.remove('shake'), 360);
-      return;
-    }
-    if (!/^[A-Za-z0-9]{4,}$/.test(pass)) {
-      err.textContent = 'Пароль: только английские буквы и цифры (от 4 символов)';
-      $('authForm').classList.add('shake');
-      setTimeout(() => $('authForm').classList.remove('shake'), 360);
-      return;
-    }
-
+    if (authMode === 'register' && name.length < 2) return err.textContent = 'Введите имя';
+    if (!username || username.length < 3) return err.textContent = 'Юзернейм: минимум 2 символа (a-z, 0-9, _)';
+    if (phone.replace(/\D/g, '').length < 7) return err.textContent = 'Введите телефон';
+    if (!/^[A-Za-z0-9]{4,}$/.test(pass)) return err.textContent = 'Пароль: только латиница и цифры';
     err.textContent = '';
     pendingCode = String(Math.floor(100000 + Math.random() * 900000));
-    pendingUser = { name: name || 'Пользователь', phone, pass, avatar: null };
-
-    $('authTabs').style.display = 'none';
-    $('authForm').style.display = 'none';
-    $('codeForm').style.display = 'flex';
-    $('codeWaitText').textContent = `Дождитесь кода на номер ${phone}`;
-    $('codeInput').value = '';
-    $('codeError').textContent = '';
-    notifySmsCode(pendingCode);
+    pendingUser = { name: name || username, username, phone, pass, avatar: null };
+    $('authTabs').style.display = 'none'; $('authForm').style.display = 'none'; $('codeForm').style.display = 'flex';
+    $('codeWaitText').textContent = `Код для ${username} (${phone})`;
+    $('smsBannerCode').textContent = pendingCode; $('smsBanner').classList.add('show');
+    setTimeout(() => $('smsBanner').classList.remove('show'), 7000);
   };
-
-  $('codeBackBtn').onclick = () => {
-    $('authTabs').style.display = 'grid';
-    $('authForm').style.display = 'flex';
-    $('codeForm').style.display = 'none';
-  };
-
+  $('smsBanner').onclick = () => { $('codeInput').value = pendingCode; $('smsBanner').classList.remove('show'); };
+  $('codeBackBtn').onclick = () => { $('authTabs').style.display = 'grid'; $('authForm').style.display = 'flex'; $('codeForm').style.display = 'none'; };
   $('codeForm').onsubmit = (e) => {
     e.preventDefault();
-    if ($('codeInput').value.trim() !== pendingCode) {
-      $('codeError').textContent = 'Код неверный';
-      $('codeForm').classList.add('shake');
-      setTimeout(() => $('codeForm').classList.remove('shake'), 360);
-      return;
-    }
-    state.user = pendingUser;
-    saveState();
-    enterApp();
+    if ($('codeInput').value.trim() !== pendingCode) return $('codeError').textContent = 'Код неверный';
+    state.user = pendingUser; saveState(); enterApp();
   };
 
   function enterApp() {
     $('authScreen').style.display = 'none';
     $('appShell').classList.add('ready');
-    applyAppearance();
-    initAbly();
+    applyAppearance(); initAbly(); announceUser(); subscribeSignaling();
     renderList();
-    if (state.activeChatId) openChat(state.activeChatId);
   }
 
-  function renderAvatar(el, initials, src) {
-    el.innerHTML = src ? `<img src="${src}" alt="">` : (initials || 'T');
+  // Search by @username
+  function openDirectByUsername(raw) {
+    const target = normUsername(raw);
+    if (!target) return showToast('Введите @username');
+    if (target === state.user?.username) return showToast('Это ваш юзернейм');
+    const id = directChatId(state.user.username, target);
+    let chat = state.chats.find((c) => c.id === id);
+    if (!chat) {
+      const dir = state.directory.find((p) => p.username === target);
+      chat = { id, name: dir?.name || target, username: target, initials: target.slice(1,3).toUpperCase(), avatar: dir?.avatar || null, unread: 0, status: 'личный чат', messages: [] };
+      state.chats.unshift(chat);
+      saveState();
+    }
+    state.tab = 'chats';
+    openChat(chat.id);
   }
+  $('usernameSearchBtn').onclick = () => openDirectByUsername($('usernameSearchInput').value);
+  $('usernameSearchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') openDirectByUsername(e.target.value); });
 
   function renderList() {
-    const box = $('listContainer');
-    box.innerHTML = '';
-    const titles = { chats: 'Чаты', calls: 'Звонки', contacts: 'Контакты', settings: 'Настройки' };
+    const box = $('listContainer'); box.innerHTML = '';
+    const titles = { chats: 'Чаты', calls: 'Звонки', contacts: 'Поиск по @', settings: 'Настройки' };
     $('sectionTitle').textContent = titles[state.tab] || 'Чаты';
+    $('searchBarWrap').style.display = state.tab === 'contacts' ? 'flex' : 'none';
+    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
 
-    document.querySelectorAll('.nav-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.tab === state.tab);
-    });
-
-    if (state.tab === 'chats' || state.tab === 'contacts') {
+    if (state.tab === 'chats') {
       state.chats.forEach((c) => {
         const last = c.messages?.[c.messages.length - 1];
-        const card = document.createElement('div');
-        card.className = 'card glass spring fade-up';
-        card.innerHTML = `
-          <div class="avatar">${c.avatar ? `<img src="${c.avatar}" alt="">` : c.initials}</div>
-          <div class="card-body">
-            <div class="card-top">
-              <div class="card-title">${c.name}</div>
-              <div class="card-time">${last?.time || ''}</div>
-            </div>
-            <div class="card-top">
-              <div class="card-sub">${state.tab === 'contacts' ? c.status : (last?.text || 'Сообщений пока нет')}</div>
-              ${state.tab === 'chats' && c.unread ? `<span class="badge">${c.unread}</span>` : ''}
-            </div>
-          </div>`;
+        const preview = last?.type === 'gift' ? `🎁 ${last.giftName}` : last?.type === 'photo' ? '🖼 Фото' : last?.type === 'voice' ? '🎤 Голосовое' : last?.type === 'circle' ? '⭕ Кружочек' : (last?.text || 'Сообщений пока нет');
+        const card = document.createElement('div'); card.className = 'card glass spring fade-up';
+        card.innerHTML = `<div class="avatar">${c.avatar ? `<img src="${c.avatar}">` : c.initials}</div><div class="card-body"><div class="card-top"><div class="card-title">${c.name}</div><div class="card-time">${last?.time || ''}</div></div><div class="card-top"><div class="card-sub">${preview}</div>${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</div></div>`;
         card.onclick = () => openChat(c.id);
+        box.appendChild(card);
+      });
+    } else if (state.tab === 'contacts') {
+      state.directory.filter((p) => p.username !== state.user?.username).forEach((p) => {
+        const card = document.createElement('div'); card.className = 'card glass spring fade-up';
+        card.innerHTML = `<div class="avatar">${p.avatar ? `<img src="${p.avatar}">` : p.username.slice(1,3).toUpperCase()}</div><div class="card-body"><div class="card-title">${p.name}</div><div class="card-sub">${p.username} • Нажмите для чата</div></div>`;
+        card.onclick = () => openDirectByUsername(p.username);
         box.appendChild(card);
       });
     } else if (state.tab === 'calls') {
       state.calls.forEach((call) => {
-        const card = document.createElement('div');
-        card.className = 'card glass spring fade-up';
-        card.innerHTML = `
-          <div class="avatar">${call.initials}</div>
-          <div class="card-body">
-            <div class="card-title">${call.name}</div>
-            <div class="card-sub">${call.info}</div>
-          </div>
-          <div>📞</div>`;
-        card.onclick = () => showToast('Вызов ' + call.name + '...');
+        const card = document.createElement('div'); card.className = 'card glass spring fade-up';
+        card.innerHTML = `<div class="avatar">📞</div><div class="card-body"><div class="card-title">${call.name}</div><div class="card-sub">${call.info}</div></div>`;
         box.appendChild(card);
       });
     } else if (state.tab === 'settings') {
-      const p = document.createElement('div');
-      p.className = 'card glass spring fade-up';
-      p.innerHTML = `
-        <div class="avatar">${state.user?.avatar ? `<img src="${state.user.avatar}" alt="">` : (state.user?.name?.[0] || 'U').toUpperCase()}</div>
-        <div class="card-body">
-          <div class="card-title">${state.user?.name || 'Пользователь'}</div>
-          <div class="card-sub">${state.user?.phone || ''} • Нажми, чтобы сменить фото</div>
-        </div>`;
-      p.onclick = () => { avatarTarget = 'profile'; $('avatarFile').click(); };
-      box.appendChild(p);
+      const me = document.createElement('div'); me.className = 'card glass spring fade-up';
+      me.innerHTML = `<div class="avatar">${state.user?.avatar ? `<img src="${state.user.avatar}">` : (state.user?.name?.[0] || 'U').toUpperCase()}</div><div class="card-body"><div class="card-title">${state.user?.name}</div><div class="card-sub">${state.user?.username} • Сменить фото</div></div>`;
+      me.onclick = () => $('avatarFile').click(); box.appendChild(me);
 
-      const themeCard = document.createElement('div');
-      themeCard.className = 'card glass spring fade-up';
-      themeCard.innerHTML = `<div class="card-body"><div class="card-title">Тема: ${state.theme === 'dark' ? 'Тёмная Ч/Б' : 'Светлая Ч/Б'}</div></div>`;
-      themeCard.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); saveState(); renderList(); };
-      box.appendChild(themeCard);
+      const uCard = document.createElement('div'); uCard.className = 'card glass spring fade-up';
+      uCard.innerHTML = `<div class="card-body"><div class="card-title">Изменить @username</div><div class="card-sub">Сейчас: ${state.user?.username}</div></div>`;
+      uCard.onclick = () => {
+        const next = normUsername(prompt('Новый @username:', state.user?.username || ''));
+        if (!next) return;
+        state.user.username = next; saveState(); announceUser(); subscribeSignaling(); renderList(); showToast('Обновлено: ' + next);
+      }; box.appendChild(uCard);
 
-      const wpCard = document.createElement('div');
-      wpCard.className = 'card glass spring fade-up';
-      wpCard.innerHTML = `<div class="card-body"><div class="card-title">Сменить обои (${state.wallpaper.toUpperCase()})</div></div>`;
-      wpCard.onclick = () => {
-        const order = ['wp-1', 'wp-2', 'wp-3', 'wp-4'];
-        state.wallpaper = order[(order.indexOf(state.wallpaper) + 1) % order.length];
-        applyAppearance(); saveState(); renderList();
-      };
-      box.appendChild(wpCard);
+      const wpCard = document.createElement('div'); wpCard.className = 'card glass spring fade-up';
+      wpCard.innerHTML = `<div class="card-body"><div class="card-title">Обои (${state.wallpaper.toUpperCase()})</div></div>`;
+      wpCard.onclick = () => { const o = ['wp-1','wp-2','wp-3','wp-4']; state.wallpaper = o[(o.indexOf(state.wallpaper)+1)%4]; applyAppearance(); saveState(); renderList(); }; box.appendChild(wpCard);
 
-      const fpsCard = document.createElement('div');
-      fpsCard.className = 'card glass spring fade-up';
-      fpsCard.innerHTML = `<div class="card-body"><div class="card-title">Счётчик 120 FPS: ${state.showFps ? 'Вкл' : 'Выкл'}</div></div>`;
-      fpsCard.onclick = () => { state.showFps = !state.showFps; applyAppearance(); saveState(); renderList(); };
-      box.appendChild(fpsCard);
+      const thCard = document.createElement('div'); thCard.className = 'card glass spring fade-up';
+      thCard.innerHTML = `<div class="card-body"><div class="card-title">Тема: ${state.theme === 'dark' ? 'Тёмная' : 'Светлая'}</div></div>`;
+      thCard.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); saveState(); renderList(); }; box.appendChild(thCard);
 
-      const logoutCard = document.createElement('div');
-      logoutCard.className = 'card glass spring fade-up';
-      logoutCard.innerHTML = `<div class="card-body"><div class="card-title" style="color:var(--danger);">Выйти из аккаунта</div></div>`;
-      logoutCard.onclick = () => { state.user = null; state.activeChatId = null; saveState(); location.reload(); };
-      box.appendChild(logoutCard);
+      const outCard = document.createElement('div'); outCard.className = 'card glass spring fade-up';
+      outCard.innerHTML = `<div class="card-body"><div class="card-title" style="color:var(--danger);">Выйти</div></div>`;
+      outCard.onclick = () => { state.user = null; saveState(); location.reload(); }; box.appendChild(outCard);
     }
   }
-
-  document.querySelectorAll('.nav-btn').forEach((btn) => {
-    btn.onclick = () => { state.tab = btn.dataset.tab; renderList(); };
-  });
+  document.querySelectorAll('.nav-btn').forEach((b) => b.onclick = () => { state.tab = b.dataset.tab; renderList(); });
 
   function openChat(id) {
-    const chat = state.chats.find((c) => c.id === id);
-    if (!chat) return;
-    state.activeChatId = id;
-    chat.unread = 0;
+    const chat = state.chats.find((c) => c.id === id); if (!chat) return;
+    state.activeChatId = id; chat.unread = 0;
     $('appShell').classList.add('is-chat-open');
     $('chatHeaderName').textContent = chat.name;
-    $('chatHeaderStatus').textContent = chat.status;
-    renderAvatar($('chatHeaderAvatar'), chat.initials, chat.avatar);
-    renderMessages(chat);
-    bindRealtimeChat(chat);
-    saveState();
-    renderList();
+    $('chatHeaderStatus').textContent = chat.username || chat.status;
+    $('chatHeaderAvatar').innerHTML = chat.avatar ? `<img src="${chat.avatar}">` : chat.initials;
+    renderMessages(chat); bindRealtimeChat(chat); saveState(); renderList();
   }
 
   function renderMessages(chat) {
-    const box = $('messagesBox');
-    box.innerHTML = '';
-    if (!chat.messages?.length) {
-      box.innerHTML = '<div class="glass" style="margin:auto;padding:12px 18px;border-radius:16px;font-size:13px;color:var(--muted);">Сообщений пока нет</div>';
-      return;
-    }
+    const box = $('messagesBox'); box.innerHTML = '';
     chat.messages.forEach((m) => {
-      const div = document.createElement('div');
-      div.className = 'msg ' + (m.out ? 'out' : 'in') + ' fade-up';
-      div.innerHTML = `<div>${m.text}</div><div class="msg-time">${m.time || ''}</div>`;
+      const div = document.createElement('div'); div.className = 'msg ' + (m.out ? 'out' : 'in') + ' fade-up';
+      let content = `<div>${m.text || ''}</div>`;
+      if (m.type === 'photo') content = `<img class="msg-img" src="${m.dataUrl}" />`;
+      if (m.type === 'voice') content = `<audio controls src="${m.dataUrl}" style="max-width:220px;"></audio>`;
+      if (m.type === 'circle') content = `<video class="msg-circle" src="${m.dataUrl}" controls playsinline loop></video>`;
+      if (m.type === 'gift') content = `<div class="gift-box"><div class="gift-icon">${m.giftIcon}</div><div><div style="font-weight:800;">Подарок: ${m.giftName}</div><div style="font-size:11px;opacity:0.7;">от ${m.senderUsername || 'гость'}</div></div></div>`;
+      div.innerHTML = `${content}<div class="msg-time">${m.time || ''}</div>`;
       box.appendChild(div);
     });
     box.scrollTop = box.scrollHeight;
   }
+  $('backBtn').onclick = () => $('appShell').classList.remove('is-chat-open');
 
-  $('backBtn').onclick = () => {
-    $('appShell').classList.remove('is-chat-open');
-  };
-
-  $('callBtn').onclick = () => {
-    const chat = state.chats.find((c) => c.id === state.activeChatId);
-    if (chat) showToast('Звонок: ' + chat.name + '...');
-  };
-
-  $('chatHeaderAvatar').onclick = () => {
-    if (!state.activeChatId) return;
-    avatarTarget = state.activeChatId;
-    $('avatarFile').click();
-  };
+  function sendPayload(payload) {
+    const chat = state.chats.find((c) => c.id === state.activeChatId); if (!chat) return;
+    const msg = { id: Date.now() + '-' + Math.random().toString(36).slice(2,6), out: true, time: new Date().toTimeString().slice(0,5), senderUsername: state.user?.username || '', ...payload };
+    chat.messages.push(msg); saveState(); renderMessages(chat); renderList();
+    if (activeChannel) activeChannel.publish('msg', { ...msg, out: false });
+  }
 
   $('msgForm').onsubmit = (e) => {
     e.preventDefault();
-    const text = $('msgInput').value.trim();
-    const chat = state.chats.find((c) => c.id === state.activeChatId);
-    if (!text || !chat) return;
-    const now = new Date();
-    const time = now.toTimeString().slice(0, 5);
-    const senderPhone = state.user?.phone || '';
-    const msg = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), text, out: true, time, senderPhone };
+    const text = $('msgInput').value.trim(); if (!text) return;
     $('msgInput').value = '';
-
-    chat.messages.push(msg);
-    saveState();
-    renderMessages(chat);
-    renderList();
-
-    if (activeChannel) {
-      activeChannel.publish('msg', { ...msg, out: false });
-    }
+    sendPayload({ type: 'text', text });
   };
 
-  $('avatarFile').onchange = (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const size = 200;
-        const canvas = document.createElement('canvas');
-        canvas.width = size; canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        const min = Math.min(img.width, img.height);
-        ctx.drawImage(img, (img.width - min)/2, (img.height - min)/2, min, min, 0, 0, size, size);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-        if (avatarTarget === 'profile' && state.user) {
-          state.user.avatar = dataUrl;
-        } else {
-          const chat = state.chats.find((c) => c.id === avatarTarget);
-          if (chat) {
-            chat.avatar = dataUrl;
-            if (state.activeChatId === chat.id) renderAvatar($('chatHeaderAvatar'), chat.initials, dataUrl);
-          }
-        }
-        saveState();
-        renderList();
-        showToast('Аватарка обновлена');
+  // Gifts
+  $('giftBtn').onclick = () => {
+    const grid = $('giftGrid'); grid.innerHTML = '';
+    GIFTS.forEach((g) => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gift-item spring';
+      btn.innerHTML = `<span style="font-size:26px;">${g.icon}</span><span>${g.name}</span>`;
+      btn.onclick = () => { sendPayload({ type: 'gift', giftIcon: g.icon, giftName: g.name }); $('giftModal').classList.remove('open'); };
+      grid.appendChild(btn);
+    });
+    $('giftModal').classList.add('open');
+  };
+  $('closeGiftModal').onclick = () => $('giftModal').classList.remove('open');
+
+  // Photos
+  $('photoBtn').onclick = () => $('photoFile').click();
+  $('photoFile').onchange = (e) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+    const r = new FileReader(); r.onload = () => {
+      const img = new Image(); img.onload = () => {
+        const c = document.createElement('canvas'); const max = 640; const sc = Math.min(1, max / Math.max(img.width, img.height));
+        c.width = img.width * sc; c.height = img.height * sc;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        sendPayload({ type: 'photo', dataUrl: c.toDataURL('image/jpeg', 0.72) });
+      }; img.src = r.result;
+    }; r.readAsDataURL(f);
+  };
+
+  // Voice
+  $('voiceBtn').onclick = async () => {
+    if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const r = new FileReader(); r.onload = () => sendPayload({ type: 'voice', dataUrl: r.result }); r.readAsDataURL(blob);
+        $('voiceBtn').textContent = '🎤'; showToast('Голосовое отправлено');
       };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
+      mediaRecorder.start(); $('voiceBtn').textContent = '⏹'; showToast('Запись голосового...');
+    } catch { showToast('Нет доступа к микрофону'); }
+  };
+
+  // Video Circle
+  $('circleBtn').onclick = async () => {
+    try {
+      circleStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+      $('circlePreview').srcObject = circleStream;
+      $('circleRecBtn').textContent = 'Начать запись';
+      $('circleModal').classList.add('open');
+    } catch { showToast('Нет доступа к камере'); }
+  };
+  $('circleRecBtn').onclick = () => {
+    if (!circleRecorder || circleRecorder.state !== 'recording') {
+      circleChunks = [];
+      circleRecorder = new MediaRecorder(circleStream);
+      circleRecorder.ondataavailable = (e) => circleChunks.push(e.data);
+      circleRecorder.onstop = () => {
+        const blob = new Blob(circleChunks, { type: 'video/webm' });
+        const r = new FileReader(); r.onload = () => sendPayload({ type: 'circle', dataUrl: r.result }); r.readAsDataURL(blob);
+        stopCircleModal();
+      };
+      circleRecorder.start(); $('circleRecBtn').textContent = 'Остановить и отправить';
+    } else circleRecorder.stop();
+  };
+  function stopCircleModal() {
+    if (circleRecorder && circleRecorder.state === 'recording') circleRecorder.stop();
+    if (circleStream) { circleStream.getTracks().forEach((t) => t.stop()); circleStream = null; }
+    $('circleModal').classList.remove('open');
+  }
+  $('circleCancelBtn').onclick = stopCircleModal;
+
+  // Avatar
+  $('avatarFile').onchange = (e) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f || !state.user) return;
+    const r = new FileReader(); r.onload = () => {
+      const img = new Image(); img.onload = () => {
+        const c = document.createElement('canvas'); c.width = 200; c.height = 200;
+        const m = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 200, 200);
+        state.user.avatar = c.toDataURL('image/jpeg', 0.78); saveState(); announceUser(); renderList(); showToast('Аватар обновлён');
+      }; img.src = r.result;
+    }; r.readAsDataURL(f);
   };
 
   let frames = 0, lastFps = performance.now();
   function tick(now) {
-    frames++;
-    if (now - lastFps >= 500) {
-      const fps = Math.round((frames * 1000) / (now - lastFps));
-      if (state.showFps) $('fpsCounter').textContent = fps + ' FPS';
-      frames = 0; lastFps = now;
-    }
+    frames++; if (now - lastFps >= 500) { if (state.showFps) $('fpsCounter').textContent = Math.round(frames*1000/(now-lastFps)) + ' FPS'; frames = 0; lastFps = now; }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-
-  if (state.user) enterApp();
-  else applyAppearance();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (state.user) enterApp(); else applyAppearance();
 </script>
 </body>
 </html> 
