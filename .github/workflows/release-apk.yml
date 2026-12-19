@@ -48,7 +48,7 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-
+Upload APK artifact 
       - name: Upload APK to Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
